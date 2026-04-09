@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoàn Tiền App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background: linear-gradient(180deg, #ff7e5f 0%, #feb47b 20%, #f9fafb 20%); }
+    </style>
+</head>
+<body class="font-sans text-gray-800 min-h-screen pt-10 pb-10">
+
+    <div class="max-w-md mx-auto p-6 bg-white rounded-[30px] shadow-2xl border border-gray-100">
+        
+        <div class="text-center mb-6">
+            <span class="inline-flex items-center bg-orange-100 text-orange-500 px-4 py-1.5 rounded-full text-xs font-bold mb-4 shadow-sm">
+                <i class="fa-solid fa-bag-shopping mr-2"></i> SHOPEE AFFILIATE
+            </span>
+            <h1 class="text-3xl font-extrabold text-white bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-yellow-500 mb-2" style="background-clip: text; -webkit-background-clip: text; color: transparent; background-image: linear-gradient(to right, #ea580c, #ca8a04);">
+                Mua sắm, nhận <span class="text-yellow-400">hoàn tiền</span>
+            </h1>
+            <p class="text-[10px] text-gray-500 font-bold tracking-widest mt-2">DÁN LINK SẢN PHẨM • LẤY LINK HOÀN TIỀN • TIẾT KIỆM NGAY</p>
+        </div>
+
+        <div class="flex justify-between bg-white rounded-2xl p-1.5 mb-6 border border-gray-200 shadow-sm">
+            <button class="flex-1 flex flex-col items-center justify-center bg-[#ee4d2d] text-white py-2 rounded-xl text-xs font-bold shadow-md">
+                <i class="fa-solid fa-cart-shopping mb-1 text-sm"></i> Shopee
+            </button>
+            <button class="flex-1 flex flex-col items-center justify-center text-blue-800 py-2 text-xs font-bold hover:bg-gray-50 rounded-xl transition">
+                <i class="fa-solid fa-heart mb-1 text-sm"></i> Lazada
+            </button>
+            <button class="flex-1 flex flex-col items-center justify-center text-blue-500 py-2 text-xs font-bold hover:bg-gray-50 rounded-xl transition">
+                <i class="fa-solid fa-box mb-1 text-sm"></i> Tiki
+            </button>
+            <button class="flex-1 flex flex-col items-center justify-center text-black py-2 text-xs font-bold hover:bg-gray-50 rounded-xl transition">
+                <i class="fa-brands fa-tiktok mb-1 text-sm"></i> TikTok
+            </button>
+        </div>
+
+        <div class="bg-white p-5 rounded-3xl border border-gray-200 mb-6 shadow-sm">
+            <label class="block text-xs font-bold text-gray-500 mb-3 uppercase tracking-wide">
+                <i class="fa-solid fa-paperclip mr-1"></i> LINK SẢN PHẨM SHOPEE
+            </label>
+            <div class="relative mb-5">
+                <i class="fa-solid fa-link absolute left-4 top-3.5 text-gray-400"></i>
+                <input type="text" id="linkGoc" placeholder="Dán link Shopee hoặc link s.shopee.vn..." class="w-full pl-11 pr-12 py-3 rounded-2xl border border-gray-200 text-sm focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 bg-gray-50 placeholder-gray-400">
+                <i class="fa-regular fa-paste absolute right-4 top-3.5 text-gray-500 cursor-pointer hover:text-orange-500 transition"></i>
+            </div>
+            <button id="btnChuyenDoi" class="w-full bg-[#ee4d2d] text-white font-bold py-3.5 rounded-2xl text-lg shadow-[0_4px_14px_0_rgba(238,77,45,0.39)] hover:bg-orange-600 transition duration-200 flex justify-center items-center">
+                Lấy Link <i class="fa-solid fa-bolt ml-2"></i>
+            </button>
+        </div>
+
+        <div id="khuVucKetQua" class="hidden bg-green-50 border border-green-200 rounded-3xl p-5 mb-6 shadow-sm text-center">
+            <p class="text-xs font-bold text-gray-500 mb-2 uppercase tracking-wide">Link Hoàn Tiền Của Bạn</p>
+            <a href="#" target="_blank" id="linkHienThi" class="text-lg text-blue-600 font-bold break-all underline decoration-blue-300 underline-offset-4">Đang tải...</a>
+        </div>
+
+        <div class="bg-white border border-gray-100 rounded-3xl p-5 shadow-sm bg-gray-50 mb-6">
+            <h3 class="font-extrabold text-gray-800 mb-4 text-sm">ĐỂ NHẬN HOÀN TIỀN THÀNH CÔNG</h3>
+            
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 mb-3">
+                <p class="text-amber-700 font-bold text-xs mb-2 flex items-center uppercase">
+                    <i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Tránh mất đơn
+                </p>
+                <ul class="space-y-1.5 text-[13px] text-amber-900 font-medium">
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-xmark text-amber-500 mt-1 mr-1.5 w-3 shrink-0"></i>
+                        <span><b>Xóa sản phẩm</b> khỏi giỏ hàng trước khi bấm link.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-xmark text-amber-500 mt-1 mr-1.5 w-3 shrink-0"></i>
+                        <span><b>Không click link khác</b> (live, video) trong lúc mua.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-check text-green-600 mt-1 mr-1.5 w-3 shrink-0"></i>
+                        <span>Thanh toán ngay <b>trong cùng 1 trình duyệt</b>.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-green-50 border border-green-200 rounded-2xl p-3.5">
+                <p class="text-green-700 font-bold text-xs mb-1 flex items-center uppercase">
+                    <i class="fa-solid fa-circle-check mr-1.5"></i> Hoàn tiền tự động
+                </p>
+                <p class="text-[13px] text-green-800 font-medium">Hoa hồng tự động ghi nhận sau khi đơn hàng hoàn tất (30-60 ngày).</p>
+            </div>
+        </div>
+
+        <div class="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm bg-gray-50">
+            <h3 class="font-extrabold text-gray-800 mb-5 text-sm">HƯỚNG DẪN SỬ DỤNG</h3>
+            <ul class="space-y-4 text-sm text-gray-600 font-medium">
+                <li class="flex items-start">
+                    <span class="bg-[#ee4d2d] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">1</span> 
+                    Copy link sản phẩm từ ứng dụng Shopee
+                </li>
+                <li class="flex items-start">
+                    <span class="bg-[#ee4d2d] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">2</span> 
+                    Dán link vào ô bên trên và nhấn "Lấy Link"
+                </li>
+                <li class="flex items-start">
+                    <span class="bg-[#ee4d2d] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">3</span> 
+                    Nhấn vào link vừa tạo để mở lại Shopee
+                </li>
+                <li class="flex items-start">
+                    <span class="bg-[#ee4d2d] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">4</span> 
+                    Tiến hành mua hàng và nhận hoàn tiền
+                </li>
+            </ul>
+        </div>
+        
+    </div>
+
+    <script>
+        // Đường link API Backend bạn vừa tạo trên Google Script
+        const API_BACKEND = "https://script.google.com/macros/s/AKfycbwLlexN-xhgDPryJHs2J7QKh7z7rJho2oh3tTVtiQ9pxMXid1GdyM8yo8-jKK5NZVh7/exec";
+        
+        const btn = document.getElementById('btnChuyenDoi');
+        const ketQuaBox = document.getElementById('khuVucKetQua');
+        const linkHienThi = document.getElementById('linkHienThi');
+        const linkGocInput = document.getElementById('linkGoc');
+
+        btn.addEventListener('click', async function() {
+            let linkGoc = linkGocInput.value.trim();
+
+            // Kiểm tra xem người dùng đã dán link chưa
+            if (linkGoc === "") {
+                alert("Vui lòng dán link sản phẩm!");
+                return;
+            }
+
+            // Hiệu ứng đang tải để người dùng chờ đợi
+            let originalText = btn.innerHTML;
+            btn.innerHTML = 'Đang nhờ Google xử lý... <i class="fa-solid fa-spinner fa-spin ml-2"></i>';
+            btn.disabled = true;
+
+            try {
+                // Đóng gói link gốc và gọi thẳng lên Google Apps Script
+                let duongDanGoiToiServer = API_BACKEND + "?link=" + encodeURIComponent(linkGoc);
+                
+                let response = await fetch(duongDanGoiToiServer);
+                let data = await response.json(); // Nhận dữ liệu JSON từ Google trả về
+
+                ketQuaBox.classList.remove('hidden'); // Hiện khung kết quả
+
+                // Kiểm tra xem Google trả về lỗi hay thành công
+                if (data.trangThai === "loi") {
+                    linkHienThi.innerText = data.tinNhan;
+                    linkHienThi.href = "#";
+                } else {
+                    linkHienThi.innerText = data.linkKetQua;
+                    linkHienThi.href = data.linkKetQua;
+                }
+
+            } catch (error) {
+                // Nếu bị đứt mạng hoặc Google lỗi
+                ketQuaBox.classList.remove('hidden');
+                linkHienThi.innerText = "Lỗi kết nối máy chủ Google! Vui lòng thử lại.";
+                linkHienThi.href = "#";
+            }
+
+            // Trả lại trạng thái nút bấm ban đầu
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        });
+    </script>
+</body>
+</html>
